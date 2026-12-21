@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfaf6">
+<meta name="referrer" content="no-referrer">
+<title>Библиотека в работе · Управляем библиотечной услугой</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="book" viewBox="0 0 32 28"><path d="M16 25Q10 20 1.5 22V3Q10 1 16 6Q22 1 30.5 3V22Q22 20 16 25V6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="M11 13L20 4M16 8V4L20 1V4H23L20 8Z"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 4H5Q3 4 3 6V20Q3 22 5 22H19Q21 22 21 20V6Q21 4 19 4H15M8 13L11 16L16 10"/><rect x="8" y="2" width="8" height="5" rx="2"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16"/></symbol></defs></svg>
+<header><div class="wrap bar">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 28"><use href="#book"/></svg>Библиотека в работе</div>
+<button id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22M2 12H22M2 19H22"/></svg>Программа</button>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div class="cover"><div class="day">Понедельник <span>/</span> Модуль 01</div>
+<h1>Управляем<br>библиотечной услугой</h1>
+<p>Отличаем факты от гипотез</p></div>
+<div class="scene" role="img" aria-label="Вязаная миниатюра библиотеки. У книжной полки под зелёной лампой читает библиотекарь."></div>
+</div>
+<div class="pin"><nav aria-label="Разделы понедельника" role="tablist">
+<button role="tab" id="t-theory" aria-controls="theory" aria-selected="true">Теория</button>
+<button role="tab" id="t-case" aria-controls="case" aria-selected="false">Разбор</button>
+<button role="tab" id="t-practice" aria-controls="practice" aria-selected="false">Практика</button>
+</nav></div>
+<noscript>Для переключения разделов и сохранения листа включите JavaScript в браузере.</noscript>
+<section id="theory" role="tabpanel" aria-labelledby="t-theory">
+<h2>Как управлять библиотечной услугой</h2>
+<div class="lessons">
+<article><h3><span><svg aria-hidden="true"><use href="#target"/></svg></span>Миссия и польза услуги</h3>
+<p>Миссия объясняет, зачем существует библиотека. Услуга показывает, как библиотека помогает конкретному человеку.</p>
+<p>Например, библиотека помогает людям учиться. На консультации по поиску источников студент учится подбирать литературу для своей работы и оценивать её надёжность.</p>
+<p><b>Как увидеть пользу?</b> После консультации студент самостоятельно находит подходящую статью и объясняет свой выбор.</p></article>
+<article><h3><span><svg aria-hidden="true"><use href="#stack"/></svg></span>Четыре функции управления</h3>
+<p><b>Планирование.</b> Определяем, что хотим изменить и как узнаем, что цель достигнута.</p>
+<p><b>Организация.</b> Согласуем время консультаций, распределяем дежурства и назначаем ответственного за запись.</p>
+<p><b>Мотивация.</b> Объясняем коллегам, чем консультация поможет студентам, и учитываем нагрузку каждого.</p>
+<p><b>Контроль.</b> Сравниваем результат с целью и решаем, что сохранить или изменить.</p></article>
+<article><h3><span><svg aria-hidden="true"><use href="#list"/></svg></span>Цель, ресурсы и ответственность</h3>
+<p><b>Цель</b> описывает нужное изменение. Например, за две недели увеличить долю пришедших среди записавшихся с 33 до 50 %. Это учебный ориентир.</p>
+<p><b>Действие</b> — перенести одну консультацию на вечер. Проверяем, доступны ли помещение, компьютер и время сотрудника.</p>
+<p><b>Ответственный</b> — координатор консультаций. Он обновляет расписание и через две недели сравнивает явку за два периода.</p></article>
+</div>
+<p class="insight">Явка показывает, сколько записавшихся дошли до консультации. Чтобы оценить пользу услуги, нужно ещё проверить, чему они научились.</p>
+<div class="actions next"><button class="primary" id="to-case">Перейти к разбору <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</section>
+<section id="case" role="tabpanel" aria-labelledby="t-case" hidden>
+<h2>Консультации по поиску источников</h2>
+<div class="period">За две недели</div>
+<div class="stats">
+<div><strong>240</strong>просмотров объявления</div><div><strong>18</strong>записались</div><div><strong>6</strong>пришли на консультацию</div><div><strong>7 из 12</strong>опрошенных назвали время неудобным</div>
+</div>
+<form id="quiz" novalidate method="dialog">
+<fieldset>
+<legend>Что здесь факт, а что — гипотеза?</legend>
+<label><input type="radio" name="fact" value="cause">Опрос доказал, что люди не пришли из-за расписания.</label>
+<label><input type="radio" name="fact" value="right">Пришла треть записавшихся. Возможно, часть людей не смогла прийти в это время.</label>
+<label><input type="radio" name="fact" value="demand">Из 240 человек пришли только шестеро. Консультации мало кому нужны.</label>
+<div class="feedback" aria-live="polite"></div>
+</fieldset>
+<details class="hint"><summary>Подсказка</summary><p>Какие числа относятся к записавшимся, а какие — к опрошенным? Проверьте, о ком можно сделать вывод в каждой группе.</p></details>
+<fieldset>
+<legend>Как проверить гипотезу о расписании?</legend>
+<label><input type="radio" name="test" value="many">Одновременно изменить время, текст объявления и напоминания. Сравнить явку.</label>
+<label><input type="radio" name="test" value="views">Повторить объявление и посчитать просмотры за следующие две недели.</label>
+<label><input type="radio" name="test" value="right">Сместить одну консультацию на вечер, сохранив остальные условия. Через две недели сравнить долю пришедших.</label>
+<div class="feedback" aria-live="polite"></div>
+</fieldset>
+<div class="actions"><button type="submit" class="primary">Проверить ответ</button></div>
+<p id="result" role="status" tabindex="-1" hidden></p>
+</form>
+<details class="sample"><summary>Образец рабочего листа</summary><dl>
+<dt>Проблема</dt><dd>За две недели на консультации пришли 6 из 18 записавшихся, то есть около 33 %.</dd>
+<dt>Гипотеза</dt><dd>Часть записавшихся не смогла прийти в предложенное время.</dd>
+<dt>Цель</dt><dd>За следующие две недели увеличить явку с 33 до 50 %. Это ориентир для проверки.</dd>
+<dt>Действие</dt><dd>Перенести одну дневную консультацию на вечер. Сохранить число мест, текст объявления и порядок напоминаний.</dd>
+<dt>Ответственный и срок</dt><dd>Координатор консультаций обновляет расписание до начала проверки, две недели отмечает записи и посещения, затем подводит итог.</dd>
+<dt>Показатель</dt><dd>Число пришедших разделить на число записавшихся и умножить на 100 %. Сравнить доли и абсолютные числа за два периода. Если записей нет, долю рассчитать нельзя.</dd>
+</dl><p>Даже при росте явки стоит повторить проверку. На результат могли повлиять и другие условия, например расписание занятий.</p></details>
+</section>
+<section id="practice" role="tabpanel" aria-labelledby="t-practice" hidden>
+<h2>Бронирование мест для групповой работы</h2>
+<div class="scenario"><p>За две недели учебная библиотека получила <b>20 заявок</b>. В день обращения подтвердили <b>8 из 20</b>.</p>
+<p>Заявки поступают через форму, почту и мессенджер. Ответственного за их проверку нет. Дополнительного бюджета нет.</p>
+<strong>Предложите одно изменение на ближайшие две недели.</strong></div>
+<h3>Рабочий лист</h3>
+<p class="minor">Используйте данные кейса. Укажите роль ответственного без имени и других личных данных.</p>
+<form id="draft" novalidate method="dialog">
+<div class="fields">
+<label>Проблема<textarea required name="problem" placeholder="Что показывают цифры?" rows="3"></textarea></label>
+<label>Гипотеза<textarea required name="hypothesis" placeholder="Чем можно объяснить ситуацию?" rows="3"></textarea></label>
+<label>Цель<textarea required name="goal" placeholder="Какого результата вы хотите достичь за две недели?" rows="3"></textarea></label>
+<label>Действие<textarea required name="action" placeholder="Что одно вы измените без дополнительных расходов?" rows="3"></textarea></label>
+<label>Ответственный и срок<textarea required name="owner" placeholder="Кто выполнит задачу, когда и как часто?" rows="3"></textarea></label>
+<label>Показатель<textarea required name="metric" placeholder="Что посчитаете и с чем сравните результат?" rows="3"></textarea></label>
+</div>
+<details><summary>Самопроверка</summary><ul>
+<li>Можно ли проверить проблему по цифрам кейса?</li><li>Отделена ли предполагаемая причина от фактов?</li><li>Выполнимо ли одно изменение без дополнительного бюджета за две недели?</li><li>Понятно ли, кто и когда отвечает за результат?</li><li>Можно ли сравнить новый показатель с исходным?</li></ul></details>
+<div class="actions"><span id="save" role="status">Черновик хранится только в этом браузере.</span><button class="primary" type="submit">Скачать рабочий лист <svg aria-hidden="true"><use href="#download"/></svg></button></div>
+<div id="download-status" role="status"></div>
+</form>
+</section>
+<footer>Менеджмент и маркетинг в БИД <span>·</span> Учебные данные</footer>
+</main>
+<dialog id="program" aria-labelledby="program-title">
+<div class="dialogtop"><h2 id="program-title">Программа</h2><button aria-label="Закрыть" id="close" autofocus>×</button></div>
+<p class="minor">Менеджмент и маркетинг в БИД</p>
+<button id="monday"><span>Понедельник · Модуль 01</span>Управляем библиотечной услугой</button>
+<p id="skill"></p>
+<div class="later">Вторник <span>В разработке</span></div><div class="later">Среда <span>В разработке</span></div><div class="later">Четверг <span>В разработке</span></div><div class="later">Пятница <span>В разработке</span></div>
+<div class="exam"><b>Суббота · Экзамен</b><p>Новый кейс и короткая устная защита решения. Экзамен откроется отдельно.</p></div>
+</dialog>
+</body></html>

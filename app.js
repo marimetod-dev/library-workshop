@@ -17,14 +17,52 @@ const key='library-workshop:week1:v1';
 let memoryOnly=false;
 function load(k,def){try{return JSON.parse(localStorage.getItem(key+k))??def}catch{memoryOnly=true;return def}}
 function put(k,value){try{localStorage.setItem(key+k,JSON.stringify(value))}catch{memoryOnly=true}}
-const route=load(':route',{number:0,day:0,tab:'theory'});
+// В localStorage номер маршрута — постоянный идентификатор. В интерфейсе — позиция 1…9.
+const previousRoute=load(':route',{number:0,day:0,tab:'theory'});
+const oldId=Number(previousRoute.number);
+const exhibitionKeys=[3,4,5];
+const route={...previousRoute,number:caseIds.indexOf(exhibitionKeys.includes(oldId)?3:oldId)+1};
 const cache={};
-function data(){
- const n=route.number;
- return cache[n]??=load(':case'+n,{draft:{},saved:{},history:[]});
+function caseId(){return caseIds[route.number-1]||0}
+function readDraft(id){
+ return cache[id]??=load(':case'+id,{draft:{},saved:{},history:[]});
 }
-function persist(){put(':case'+route.number,data());storageNotice()}
-function storeRoute(){put(':route',route)}
+function exhibitionVersions(){
+ return exhibitionKeys.filter(id=>{
+  const item=readDraft(id);
+  return Object.keys(item.saved).length||Object.values(item.draft).some(Boolean);
+ });
+}
+const preferred=exhibitionKeys.includes(oldId)&&oldId!==3?oldId:Number(previousRoute.exhibitionDraft);
+const versions=exhibitionVersions();
+route.exhibitionDraft=versions.includes(preferred)?preferred:(versions[0]||3);
+function draftKey(){return caseId()===3?route.exhibitionDraft:caseId()}
+function data(){return readDraft(draftKey())}
+function persist(){put(':case'+draftKey(),data());storageNotice()}
+function storeRoute(){put(':route',{...route,number:caseId()})}
+function fieldTitle(name,fallback){
+ return cases[route.number-1]?.[7]?.[name]||fallback;
+}
+// Несколько старых работ не объединяем по полям и не перезаписываем одну другой.
+function legacyChoices(){
+ const node=$('legacy');
+ node.hidden=true;
+ node.replaceChildren();
+ if(caseId()!==3)return;
+ const ids=exhibitionVersions();
+ if(ids.length<2)return;
+ node.hidden=false;
+ node.innerHTML='<summary>Сохранённые черновики выставки</summary><p>Теперь это одно задание. Выберите, какую из прежних работ продолжить. Ответы хранятся отдельно. Сверьте их с обновлённым условием.</p>';
+ ids.forEach(id=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent='Черновик из прежнего задания № '+id+(route.exhibitionDraft===id?' · открыт':'');
+  button.disabled=route.exhibitionDraft===id;
+  button.className='link';
+  button.onclick=()=>{route.exhibitionDraft=id;storeRoute();desk();work();align()};
+  node.append(button);
+ });
+}
 function course(){
  $('days').innerHTML=days.map(([day,title],i)=>'<button data-day="'+i+'" '+(i===route.day?'aria-current="true"':'')+'><b>'+day+'</b>'+title+
  (route.number&&data().saved[[0,1,2,4,5][i]]?'<small>'+labels[i]+'</small>':'')+'</button>').join('');
@@ -113,13 +151,14 @@ $('number').onchange=()=>{
 };
 function stageNow(){return [0,1,2,data().saved[3]?4:3,5][route.day]}
 function field([name,label,placeholder]){
+ label=fieldTitle(name,label);
  const value=data().draft[name]||'';
  if(!Array.isArray(placeholder))placeholder=cases[route.number-1][6][name]||placeholder;
  const input=Array.isArray(placeholder)?'<select name="'+name+'" required><option value="">Выберите вариант</option>'+placeholder.map(t=>'<option '+(value===t?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<textarea name="'+name+'" rows="3" required>'+esc(value)+'</textarea>';
  return '<label>'+label+(Array.isArray(placeholder)?'':'<span class="prompt">'+esc(placeholder)+'</span>')+input+'</label>';
 }
 function pairs(k,item){
- return tasks[k].map(([key,title])=>[title,item[key]]).concat(Number(k)===2&&item.reconsider?[['Когда изменить выбор',item.reconsider]]:[]);
+ return tasks[k].map(([key,title])=>[fieldTitle(key,title),item[key]]).concat(Number(k)===2&&item.reconsider?[['Когда изменить выбор',item.reconsider]]:[]);
 }
 function before(k){
  const {saved,history}=data();
@@ -137,6 +176,7 @@ function cards(c){
 }
 function work(){
  const root=$('work'),n=route.number;
+ legacyChoices();
  storageNotice();
  $('next-step').innerHTML='';
  if(!n){root.innerHTML='';return}

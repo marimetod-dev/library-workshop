@@ -24,7 +24,7 @@ function storageNotice(){
  w.hidden=!memoryOnly||!route.number;
  if(!w.hidden){
   w.innerHTML='Браузер не сохраняет работу. До закрытия страницы скачайте резервную копию с ответами. <button class="link" type="button">Скачать резервную копию</button>';
-  w.querySelector('button').onclick=()=>saveFile('Резервная_копия_Кейс_'+padCase()+'.json',JSON.stringify({number:route.number,title:cases[route.number-1][0],...data()},null,2),'application/json');
+  w.querySelector('button').onclick=()=>saveFile('Резервная_копия_Кейс_'+padCase()+'.json',JSON.stringify({number:route.number,caseId:caseId(),title:cases[route.number-1][0],...data()},null,2),'application/json');
  }
 }
 function padCase(){return String(route.number).padStart(2,'0')}
@@ -37,6 +37,7 @@ function options(name,title,values,val){
  return '<label>'+title+'<select required name="'+name+'"><option value="">Выберите вариант</option>'+values.map(v=>'<option '+(val===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
 }
 function inputFor([name,label,hint],value=data().draft[name]||''){
+ label=fieldTitle(name,label);
  if(Array.isArray(hint))return options(name,label,hint,value);
  hint=cases[route.number-1][6][name]||hint;
  const short=['url','fio'].includes(name);
@@ -53,7 +54,7 @@ function instrument(d){
  rows.slice(0,count).map((text,r)=>'<fieldset class="method"><legend>'+(r+1)+'. '+text+'</legend>'+instrumentTitles.map((label,j)=>inputFor(['tool'+m+'_'+r+'_'+j,label,['Какой признак важен?',m===0?'Вопрос и варианты ответа':'Формулировка или правило фиксации','Как это повлияет на решение?'] [j]])).join('')+'</fieldset>').join('');
 }
 function articleBlock(){
- const d=data().draft,n=route.number;
+ const d=data().draft,n=caseId();
  const indexes=papers.map((p,i)=>i).sort((a,b)=>Number(papers[b][8].includes(n))-Number(papers[a][8].includes(n)));
  return '<p>Выберите одну из шести статей или укажите свою. Ищите сходство с задачей вашей аудитории или подходящий метод проверки. Если авторы описывают практику, отделите описание от оценки эффекта.</p><label>Источник<select name="paper"><option value="">Своя статья</option>'+indexes.map(i=>'<option value="'+i+'" '+(String(i)===d.paper?'selected':'')+'>'+papers[i][1]+' · '+papers[i][7]+' · '+papers[i][2]+'</option>').join('')+'</select></label><div id="selected-paper">'+(papers[d.paper]?paperCard(papers[d.paper]):'')+'</div>';
 }
@@ -65,7 +66,7 @@ function definition(pairs){
  return '<dl>'+pairs.filter(([,a])=>!!a).map(([label,a])=>'<dt>'+esc(label)+'</dt><dd>'+esc(a)+'</dd>').join('')+'</dl>';
 }
 function phaseText(i,d){
- let text=definition(parts[i].map(([key,title])=>[title,d[key]]));
+ let text=definition(parts[i].map(([key,title])=>[fieldTitle(key,title),d[key]]));
  if(i===1&&/^https?:\/\//i.test(d.url)){
   const url=esc(d.url);
   text=text.replace('<dd>'+url+'</dd>',()=>'<dd><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+url+'</a></dd>');
@@ -81,10 +82,10 @@ function renderResearch(root){
  const step=state.page??0;
  if(step===5&&s[2]?.research){
   const next=$('next-step');
-  next.innerHTML='<div class="ready"><h3>Работа среды сохранена</h3><p><b>Кейс № '+route.number+' · '+esc(cases[route.number-1][0])+'</b></p><p>Скачайте один лист и отправьте его преподавателю вручную. Прикрепите файл к письму на <a href="mailto:mv.andreeva@agiki.ru">mv.andreeva@agiki.ru</a>.</p><button class="primary" id="mid">Скачать промежуточный лист</button><div role="status" id="download-note"></div><p>Для PDF откройте скачанный HTML-файл в браузере и выберите «Печать» → «Сохранить как PDF».</p><button id="edit-study" class="link">Изменить работу</button><div id="handoff"><p>В четверг составьте план запуска выбранного решения.</p><button id="thursday" class="primary rose">Далее: четверг</button></div></div>';
+  next.innerHTML='<div class="ready"><h3>Работа среды сохранена</h3><p><b>Кейс № '+route.number+' · '+esc(cases[route.number-1][0])+'</b></p><p>Скачайте один лист и отправьте его преподавателю вручную. Прикрепите файл к письму на <a href="mailto:mv.andreeva@agiki.ru">mv.andreeva@agiki.ru</a>.</p><button class="primary rose" id="mid">Скачать промежуточный лист</button><div role="status" id="download-note"></div><p>Для PDF откройте скачанный HTML-файл в браузере и выберите «Печать» → «Сохранить как PDF».</p><button id="edit-study" class="link">Изменить работу</button><div id="handoff"><p>В четверг составьте план запуска выбранного решения.</p><button id="thursday" class="primary rose">Далее: четверг</button></div></div>';
   function afterExport(){
    $('handoff').hidden=!state.midPrepared;
-   $('mid').className=state.midPrepared?'link':'primary';
+   $('mid').className=state.midPrepared?'link':'primary rose';
   }
   afterExport();
   $('mid').onclick=()=>{

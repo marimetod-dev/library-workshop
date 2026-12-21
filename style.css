@@ -299,3 +299,7 @@ a{color:var(--green);text-underline-offset:3px}
 #lecture .guide{margin-top:22px}
 @media(min-width:681px){.handover{display:grid;grid-template-columns:minmax(190px,33%) minmax(0,1fr)}.handover .actions .primary{width:100%}}
 @media(max-width:680px){.facts{display:block}.facts dt{margin:14px 0 3px}.caseintro p{margin-top:12px}.handover .actions{margin:0}.caseintro h2{line-height:1.2}.handover .rose{margin:2px 0 0}}
+
+#legacy{margin:0 0 18px}
+#legacy .link{display:block;text-align:left}
+#legacy .link:disabled{font-weight:bold;text-decoration:none;cursor:default}

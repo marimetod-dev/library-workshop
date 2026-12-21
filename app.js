@@ -4,10 +4,10 @@ const esc=value=>String(value??'').replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;'
 const labels=['Диагноз сохранён','Аудитория выбрана','Решение выбрано','План обновлён','Пилот оценён'];
 const objects=['Блокнот','Лупа','Закладка','Календарь','Папка проекта'];
 const tasks=[
- [['problem','Проблема и данные','Что произошло? Приведите числа и укажите, с чем их сравниваете.'],['guess','Гипотеза','Что могло помешать людям? Чего пока нельзя утверждать?'],['goal','Цель','Какой результат важен для человека и что вы будете измерять?']],
- [['people','Аудитория','Кому, в какой ситуации и зачем нужна услуга?'],['barrier','Барьер','На каком шаге возникает затруднение? Уточните гипотезу понедельника.'],['test','Способ проверки','Что и у кого вы бы проверили? Какие данные опровергнут гипотезу?']],
+ [['problem','Проблема и данные','Что уже наблюдали? В чём разрыв между задачей человека и тем, что получилось?'],['guess','Гипотеза','Что могло помешать людям? Чего пока нельзя утверждать?'],['goal','Цель','Какой результат важен для человека и что вы будете измерять?']],
+ [['people','Аудитория','Выберите группу из условия. В какой ситуации людям понадобится услуга?'],['barrier','Барьер','На каком шаге возникает затруднение? Уточните гипотезу понедельника.'],['test','Способ проверки','Что и у кого вы бы проверили? Какие данные опровергнут гипотезу?']],
  [['a','Вариант А','Как снять барьер первым способом?'],['b','Вариант Б','Что можно сделать иначе?'],['compare','Сравнение','Сопоставьте пользу, затраты и риски обоих вариантов.'],['choice','Выбранное решение',['Вариант А','Вариант Б']],['why','Обоснование выбора','Почему этот критерий для вас решающий? Чем придётся поступиться?']],
- [['start','План запуска','Какие шаги выполните за две недели? Кто отвечает и в какие сроки?'],['promo','Продвижение','Сформулируйте приглашение, назовите канал и следующий шаг для аудитории.'],['resources','Ресурсы','Что потребуется и какие есть ограничения?'],['measure','Показатели','Что посчитаете до и после? Назовите исходное и целевое значения.']],
+ [['start','План запуска','Какие шаги выполните за две недели? Кто отвечает и в какие сроки?'],['promo','Продвижение','Сформулируйте приглашение, назовите канал и следующий шаг для аудитории.'],['resources','Ресурсы','Что потребуется и какие есть ограничения?'],['measure','Показатели','Какое действие или число сравните до и после? Что будете считать улучшением?']],
  [['changed','Обновлённое решение','Что сохраните и что измените в выбранном решении?'],['reason','Почему план меняется','Как новое условие повлияло на выбор?'],['launch','Запуск и продвижение после изменения','Укажите действие, ответственного, сроки, канал и ресурсы.'],['metric','Показатели обновлённого плана','Какие показатели останутся сопоставимыми и что придётся уточнить?']],
  [['interpret','Оценка двух показателей','Что изменилось? Сопоставьте обе карточки с вашей целью.'],['limit','Ограничения вывода','Чего эти данные не доказывают? Как это влияет на оценку вашего плана?'],['decision','Решение по итогам',['Продолжить','Изменить','Остановить']],['argument','Обоснование и следующий шаг','Почему вы так решили? Какие данные могут изменить решение?']]
 ];
@@ -69,7 +69,7 @@ function openDay(i,tab='theory'){
  $('title').textContent=title;
  $('subtitle').textContent=aim;
  $('lecture').innerHTML=i?'<h2>'+headline+'</h2><div class="lessons">'+themes.map(([h,a,b],j)=>'<article><h3><span><svg aria-hidden="true"><use href="#'+['target','stack','list'][j]+'"/></svg></span>'+h+'</h3><p>'+a+'</p><p>'+b+'</p></article>').join('')+'</div>':$('base').innerHTML;
- if(i===2)$('lecture').insertAdjacentHTML('afterbegin','<h2>От проблемы к решению</h2><p class="scenario">Уточните проблему (30 мин), разберите одну статью (55 мин), спроектируйте мини-исследование (90 мин) и сравните решения (60 мин). Оставьте 35 минут на проверку и отправку одного отчёта. Все этапы выполняются индивидуально онлайн.</p><details class="guide"><summary>Как выбрать метод проверки</summary><p>Чтобы узнать, как часто встречается затруднение у опрошенных, составьте анкету. Чтобы восстановить один случай в деталях, подготовьте интервью. Наблюдение фиксирует действия в обычной ситуации, а пользовательский тест показывает, как люди справляются с заданием в заданных условиях.</p><p>Контент-анализ подходит, если вы сравниваете тексты, страницы или обращения по общим признакам. Укажите, что считаете одной единицей и как поступите со спорными случаями.</p><p>Проверьте границы вывода. Ответы людей говорят об их опыте, описания сайтов — о доступных функциях. Ни один показатель сам по себе не объясняет причину затруднения. Оценивается обоснование вашего выбора.</p></details>');
+ if(i===2)$('lecture').insertAdjacentHTML('beforeend','<details class="guide"><summary>Как выбрать метод проверки</summary><p>Анкета подходит, чтобы сравнить ответы на одинаковые вопросы. Интервью помогает восстановить одну попытку в деталях. Наблюдение фиксирует действия в обычной ситуации, а пользовательский тест — при выполнении заданной задачи.</p><p>Если вы сравниваете страницы, тексты или обращения, выберите контент-анализ. Заранее укажите, какие признаки будете искать в каждом материале. Наличие функции на сайте ещё не говорит о том, что её легко найти.</p></details>');
  $('demo').innerHTML=i?'<h2>'+example+'</h2><p>'+intro+'</p>':$('demo-guide').innerHTML;
  $('example').open=false;
  $('sample').innerHTML=$('model').innerHTML;
@@ -114,8 +114,9 @@ $('number').onchange=()=>{
 function stageNow(){return [0,1,2,data().saved[3]?4:3,5][route.day]}
 function field([name,label,placeholder]){
  const value=data().draft[name]||'';
- const input=Array.isArray(placeholder)?'<select name="'+name+'" required><option value="">Выберите вариант</option>'+placeholder.map(t=>'<option '+(value===t?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<textarea name="'+name+'" rows="3" required placeholder="'+placeholder+'">'+esc(value)+'</textarea>';
- return '<label>'+label+input+'</label>';
+ if(!Array.isArray(placeholder))placeholder=cases[route.number-1][6][name]||placeholder;
+ const input=Array.isArray(placeholder)?'<select name="'+name+'" required><option value="">Выберите вариант</option>'+placeholder.map(t=>'<option '+(value===t?'selected':'')+'>'+t+'</option>').join('')+'</select>':'<textarea name="'+name+'" rows="3" required>'+esc(value)+'</textarea>';
+ return '<label>'+label+(Array.isArray(placeholder)?'':'<span class="prompt">'+esc(placeholder)+'</span>')+input+'</label>';
 }
 function pairs(k,item){
  return tasks[k].map(([key,title])=>[title,item[key]]).concat(Number(k)===2&&item.reconsider?[['Когда изменить выбор',item.reconsider]]:[]);
@@ -132,7 +133,7 @@ function before(k){
  return out?'<aside><h3>Ваши решения</h3>'+out+'</aside>':'';
 }
 function cards(c){
- return '<h3>Результаты пробного запуска</h3><p>'+c[3]+'</p><div class="two">'+c.slice(4).map(([title,was,now,limit])=>'<div class="pilot"><b>'+title+'</b><p>До пробы — '+was+'<br>После — '+now+'</p><p>'+limit+'</p></div>').join('')+'</div><p>Это учебный сценарий. Если ваш план отличается, укажите, какие выводы можно применить к нему.</p>';
+ return '<h3>Результаты пробного запуска</h3><p>'+c[3]+'</p><div class="two">'+c.slice(4,6).map(([title,was,now,limit])=>'<div class="pilot"><b>'+title+'</b><p><strong>До пробы</strong> — '+was+'</p><p><strong>После</strong> — '+now+'</p><p><strong>Ограничение</strong> — '+limit+'</p></div>').join('')+'</div><p>Это учебный сценарий. Если ваш план отличается, укажите, какие выводы можно применить к нему.</p>';
 }
 function work(){
  const root=$('work'),n=route.number;
@@ -140,7 +141,9 @@ function work(){
  $('next-step').innerHTML='';
  if(!n){root.innerHTML='';return}
  const c=cases[n-1],s=data().saved,k=stageNow();
- root.innerHTML='<div class="caseintro"><h2>№ '+n+' · '+c[0]+'</h2><p>'+c[1]+'</p>'+(k===0?'<p>Данные вымышлены. Для работы достаточно условий кейса.</p>':'')+'</div>';
+ const prompt='<h2>№ '+n+' · '+c[0]+'</h2>';
+ const facts=caseDescription(c);
+ root.innerHTML='<div class="caseintro">'+prompt+(k===0?facts+'<p>Это учебная ситуация. Опирайтесь на наблюдения из условия. Если сведений не хватает, укажите, что нужно проверить.</p>':'<details><summary>Условие и критерий результата</summary>'+facts+'</details>')+'</div>';
  const missing=[0,1,2,3,4].find(j=>j<k&&!s[j]);
  if(missing!==undefined){
   const day=Math.min(3,missing);
@@ -152,28 +155,41 @@ function work(){
   root.insertAdjacentHTML('beforeend','<p>Ваш выбор сохранён в прежней версии. Дополните его исследованием среды, чтобы подготовить план.</p><button class="primary" id="resume">Дополнить работу среды</button>');
   $('resume').onclick=()=>{openDay(2,'practice');align()};return;
  }
- if(k>=4)root.insertAdjacentHTML('beforeend','<div class="constraint"><b>'+(k===4?'Новое условие: скорректируйте план':'Условие запуска')+'</b><p>'+c[2]+'</p></div>');
+ if(k>=4)root.insertAdjacentHTML('beforeend','<div class="constraint"><b>'+(k===4?'Первый план сохранён. Новое условие: скорректируйте план':'Условие запуска')+'</b><p>'+c[2]+'</p></div>');
  if(k===5)root.insertAdjacentHTML('beforeend',cards(c));
+ const criteria=[
+  'Укажите наблюдение, возможную причину и результат для человека. Их должно быть легко отличить друг от друга.',
+  'Свяжите задачу аудитории с конкретным препятствием. Покажите, как отличить ваше объяснение от другого возможного.',
+  '',
+  'Сверьтесь с выбором среды. По плану должно быть понятно, кто, когда и с какими ресурсами проверит изменение.',
+  'Сравните обновлённый план с первым. Объясните, какие действия пришлось пересмотреть и как вы сохраните пользу для человека.',
+  'Используйте обе карточки и назовите ограничение. Для любого из трёх решений важны ваши основания.'
+ ];
  const aside=before(k);
- root.insertAdjacentHTML('beforeend','<div class="'+(aside?'grid':'')+'"><form id="project" class="sheet" method="dialog" novalidate><h3>'+titles[k]+'</h3>'+tasks[k].map(field).join('')+
+ root.insertAdjacentHTML('beforeend','<div class="'+(aside?'grid':'')+'"><form id="project" class="sheet" method="dialog" novalidate><h3>'+titles[k]+'</h3><p>'+criteria[k]+'</p>'+tasks[k].map(field).join('')+
  '<p class="notice" role="status" id="storage"></p><div id="actions"></div></form>'+aside+'</div>');
  const form=root.querySelector('form');
  const current=()=>Object.fromEntries(new FormData(form));
  function isSaved(){return s[k]&&tasks[k].every(([key])=>s[k][key]===data().draft[key])}
  function actions(){
   const done=isSaved();
-  const next=done?(k===5?'Скачать итоговый рабочий лист':'Далее · '+days[route.day+1][0]):buttons[k];
-  const main='<div class="actions"><button form="project" class="primary" type="submit">'+next+'</button></div>';
-  const hint=['На сегодня всё. Завтра откройте этот же кейс: Вторник → Практика','В среду продолжите этот же кейс. По итогам самостоятельной работы отправьте промежуточный отчёт преподавателю'];
-  $('next-step').innerHTML=done?(hint[k]?'<div class="handover">'+main+'<p>'+hint[k]+'</p></div>':main):'';
-  if(done&&k===0)$('next-step').querySelector('button').classList.add('rose');
+  const next=done?(k===5?'Скачать итоговый рабочий лист':'Далее: '+days[route.day+1][0].toLowerCase()):buttons[k];
+  const main='<div class="actions"><button form="project" class="primary'+(done?' rose':'')+'" type="submit">'+next+'</button></div>';
+  const hint=[
+   'Диагноз сохранён. На сегодня всё. Завтра откройте этот же кейс: Вторник → Практика.',
+   'Аудитория сохранена. В среду продолжите этот же кейс. Скачайте промежуточный лист и отправьте его преподавателю вручную.',
+   '', '',
+   'План обновлён. В пятницу сравните результаты пробного запуска и решите, что делать дальше.',
+   'Оценка сохранена. Скачайте итоговый рабочий лист. В нём собраны ваши решения за неделю.'
+  ];
+  $('next-step').innerHTML=done?'<div class="handover">'+main+'<div><p>'+hint[k]+'</p><div role="status" id="download-note"></div></div></div>':'';
   $('actions').innerHTML=done?'':main;
  }
  function status(msg){
   $('storage').className='notice'+(memoryOnly?' error':'');
   $('storage').textContent=memoryOnly?'Ответы доступны только до закрытия страницы.':msg;
  }
- actions();status(isSaved()?labels[route.day]:k===4?'Первый план сохранён. Сравните с ним новое решение.':'Черновик хранится только в этом браузере.');
+ actions();status(isSaved()?labels[route.day]:k===4?'Первый план сохранён. Теперь скорректируйте его с учётом нового условия.':'Черновик хранится только в этом браузере.');
  form.oninput=e=>{
   e.target.removeAttribute('aria-invalid');
   Object.assign(data().draft,current());persist();actions();status(isSaved()?labels[route.day]:'Черновик сохранён в этом браузере.');

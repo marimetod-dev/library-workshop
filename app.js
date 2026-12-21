@@ -16,14 +16,14 @@ const buttons=['Сохранить диагноз','Сохранить ауди�
 const key='library-workshop:week1:v1';
 let memoryOnly=false;
 function load(k,def){try{return JSON.parse(localStorage.getItem(key+k))??def}catch{memoryOnly=true;return def}}
-function put(k,value){try{localStorage.setItem(key+k,JSON.stringify(value));memoryOnly=false}catch{memoryOnly=true}}
+function put(k,value){try{localStorage.setItem(key+k,JSON.stringify(value))}catch{memoryOnly=true}}
 const route=load(':route',{number:0,day:0,tab:'theory'});
 const cache={};
 function data(){
  const n=route.number;
  return cache[n]??=load(':case'+n,{draft:{},saved:{},history:[]});
 }
-function persist(){put(':case'+route.number,data())}
+function persist(){put(':case'+route.number,data());storageNotice()}
 function storeRoute(){put(':route',route)}
 function course(){
  $('days').innerHTML=days.map(([day,title],i)=>'<button data-day="'+i+'" '+(i===route.day?'aria-current="true"':'')+'><b>'+day+'</b>'+title+
@@ -69,7 +69,8 @@ function openDay(i,tab='theory'){
  $('title').textContent=title;
  $('subtitle').textContent=aim;
  $('lecture').innerHTML=i?'<h2>'+headline+'</h2><div class="lessons">'+themes.map(([h,a,b],j)=>'<article><h3><span><svg aria-hidden="true"><use href="#'+['target','stack','list'][j]+'"/></svg></span>'+h+'</h3><p>'+a+'</p><p>'+b+'</p></article>').join('')+'</div>':$('base').innerHTML;
- $('demo').innerHTML=i?'<h2>'+example+'</h2><p>'+intro+'</p>':$('consult').innerHTML;
+ if(i===2)$('lecture').insertAdjacentHTML('afterbegin','<h2>От проблемы к решению</h2><p class="scenario">Уточните проблему (30 мин), разберите одну статью (55 мин), спроектируйте мини-исследование (90 мин) и сравните решения (60 мин). Оставьте 35 минут на проверку и отправку одного отчёта. Все этапы выполняются индивидуально онлайн.</p><details class="guide"><summary>Как выбрать метод проверки</summary><p>Чтобы узнать, как часто встречается затруднение у опрошенных, составьте анкету. Чтобы восстановить один случай в деталях, подготовьте интервью. Наблюдение фиксирует действия в обычной ситуации, а пользовательский тест показывает, как люди справляются с заданием в заданных условиях.</p><p>Контент-анализ подходит, если вы сравниваете тексты, страницы или обращения по общим признакам. Укажите, что считаете одной единицей и как поступите со спорными случаями.</p><p>Проверьте границы вывода. Ответы людей говорят об их опыте, описания сайтов — о доступных функциях. Ни один показатель сам по себе не объясняет причину затруднения. Оценивается обоснование вашего выбора.</p></details>');
+ $('demo').innerHTML=i?'<h2>'+example+'</h2><p>'+intro+'</p>':$('demo-guide').innerHTML;
  $('example').open=false;
  $('sample').innerHTML=$('model').innerHTML;
  $('example').hidden=i!==0;
@@ -80,7 +81,7 @@ function openDay(i,tab='theory'){
 function question([q,options,correct],step){
  const box=document.createElement('fieldset');
  box.innerHTML='<legend>'+q+'</legend>'+options.map(([txt],i)=>'<label><input type="radio" name="answer'+step+'" value="'+i+'">'+txt+'</label>').join('')+
- (!route.day&&!step?'<details class="hint"><summary>Подсказка</summary><p>Разделите данные о записи и ответы опрошенных. Известно ли, кто из этих людей не пришёл?</p></details>':'')+
+ (!route.day&&!step?'<details class="hint"><summary>Подсказка</summary><p>Отделите статистику прослушиваний от ответов опроса. Известно ли, кто именно прервал прослушивание?</p></details>':'')+
  '<div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary">Проверить ответ</button></div>';
  $('questions').append(box);
  const note=box.querySelector('.feedback'),btn=box.querySelector('button');
@@ -117,14 +118,14 @@ function field([name,label,placeholder]){
  return '<label>'+label+input+'</label>';
 }
 function pairs(k,item){
- return tasks[k].map(([key,title])=>[title,item[key]]);
+ return tasks[k].map(([key,title])=>[title,item[key]]).concat(Number(k)===2&&item.reconsider?[['Когда изменить выбор',item.reconsider]]:[]);
 }
 function before(k){
  const {saved,history}=data();
  let out='';
  for(let i=k-1;i>=0;i--){
   if(!saved[i])continue;
-  const show=i===k-1||(k===4&&i===2);
+  const show=k===2||i===k-1||(k===4&&i===2);
   out+='<details '+(show?'open':'')+'><summary>'+titles[i]+'</summary><dl>'+pairs(i,saved[i]).map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl></details>';
  }
  if(history.length)out+='<details><summary>Предыдущие версии</summary>'+history.map(({step,item})=>'<b>'+titles[step]+'</b><dl>'+pairs(step,item).map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>').join('')+'</details>';
@@ -135,6 +136,7 @@ function cards(c){
 }
 function work(){
  const root=$('work'),n=route.number;
+ storageNotice();
  $('next-step').innerHTML='';
  if(!n){root.innerHTML='';return}
  const c=cases[n-1],s=data().saved,k=stageNow();
@@ -144,6 +146,11 @@ function work(){
   const day=Math.min(3,missing);
   root.insertAdjacentHTML('beforeend','<p>Для этого этапа сохраните предыдущий шаг по кейсу № '+n+' — «'+titles[missing]+'».</p><button class="primary" id="back">'+days[day][0]+' · '+titles[missing]+'</button>');
   $('back').onclick=()=>{openDay(day,'practice');align()};return;
+ }
+ if(k===2){renderResearch(root);return}
+ if(k===3 && !s[2]?.research && !s[3]){
+  root.insertAdjacentHTML('beforeend','<p>Ваш выбор сохранён в прежней версии. Дополните его исследованием среды, чтобы подготовить план.</p><button class="primary" id="resume">Дополнить работу среды</button>');
+  $('resume').onclick=()=>{openDay(2,'practice');align()};return;
  }
  if(k>=4)root.insertAdjacentHTML('beforeend','<div class="constraint"><b>'+(k===4?'Новое условие: скорректируйте план':'Условие запуска')+'</b><p>'+c[2]+'</p></div>');
  if(k===5)root.insertAdjacentHTML('beforeend',cards(c));
@@ -155,15 +162,16 @@ function work(){
  function isSaved(){return s[k]&&tasks[k].every(([key])=>s[k][key]===data().draft[key])}
  function actions(){
   const done=isSaved();
-  const next=done?(k===5?'Скачать рабочий лист':'Далее · '+days[route.day+1][0]):buttons[k];
+  const next=done?(k===5?'Скачать итоговый рабочий лист':'Далее · '+days[route.day+1][0]):buttons[k];
   const main='<div class="actions"><button form="project" class="primary" type="submit">'+next+'</button></div>';
-  $('next-step').innerHTML=done?main:'';
-  $('actions').innerHTML=(done?'':main)+(done&&k===5?'':'<button type="button" class="link" id="export">Скачать рабочий лист</button>');
-  if($('export'))$('export').onclick=downloadSheet;
+  const hint=['На сегодня всё. Завтра откройте этот же кейс: Вторник → Практика','В среду продолжите этот же кейс. По итогам самостоятельной работы отправьте промежуточный отчёт преподавателю'];
+  $('next-step').innerHTML=done?(hint[k]?'<div class="handover">'+main+'<p>'+hint[k]+'</p></div>':main):'';
+  if(done&&k===0)$('next-step').querySelector('button').classList.add('rose');
+  $('actions').innerHTML=done?'':main;
  }
  function status(msg){
   $('storage').className='notice'+(memoryOnly?' error':'');
-  $('storage').textContent=memoryOnly?'Хранилище недоступно. Скачайте лист до закрытия страницы.':msg;
+  $('storage').textContent=memoryOnly?'Ответы доступны только до закрытия страницы.':msg;
  }
  actions();status(isSaved()?labels[route.day]:k===4?'Первый план сохранён. Сравните с ним новое решение.':'Черновик хранится только в этом браузере.');
  form.oninput=e=>{
@@ -173,7 +181,7 @@ function work(){
  form.onsubmit=e=>{
   e.preventDefault();
   if(isSaved()){
-   if(k===5)downloadSheet();else openDay(route.day+1);
+   if(k===5)exportReport(true);else openDay(route.day+1);
    return;
   }
   for(const f of form.querySelectorAll('textarea,select')){
@@ -188,41 +196,5 @@ function work(){
   work();align();
   $('next-step').querySelector('button')?.focus({preventScroll:true});
  };
-}
-function downloadSheet(){
- const n=route.number,c=cases[n-1],{draft:d,saved:s,history}=data();
- const lines=['Библиотека в работе · Кейс № '+n+' · '+c[0],c[1]];
- const heading=text=>lines.push('','—— '+text+' ——');
- function add(...fields){
-  fields.forEach(key=>{
-   const meta=tasks.flat().find(v=>v[0]===key);
-   if(d[key]?.trim())lines.push(meta[1]+' — '+d[key].trim());
-  });
- }
- heading('Аудитория');add('people','barrier');
- heading('Проблема и данные');add('problem','guess','test','goal');
- heading('Выбранное решение');add('a','b','compare','choice','why');
- heading('Запуск и продвижение');
- if(s[3])lines.push('Первоначальный план');
- add('start','promo','resources');
- if(s[3]){
-  lines.push('','Новое условие — '+c[2]);
-  add('changed','reason','launch');
- }
- heading('Показатели');add('measure','metric');
- if(s[4]&&(route.day===4||s[5]||tasks[5].some(([name])=>d[name]))){
-  lines.push(c[3],...c.slice(4).map(([t,a,b,l])=>t+' — '+a+' → '+b+'. '+l));
- }
- heading('Решение по итогам');add('interpret','limit','decision','argument');
- const old=history.concat(Object.keys(s).filter(k=>tasks[k].some(([name])=>d[name]!==s[k][name])).map(k=>({step:k,item:s[k]})));
- if(old.length){
-  heading('Предыдущие решения');
-  for(const {step,item} of old)lines.push(titles[step],...pairs(step,item).map(([a,b])=>a+' — '+b),'');
- }
- const link=document.createElement('a');
- link.download='БИД_кейс_'+String(n).padStart(2,'0')+'_рабочий_лист.txt';
- link.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
- document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
- $('storage').textContent='Лист подготовлен. Ответы никуда не отправлены.';
 }
 openDay(route.day,route.tab);

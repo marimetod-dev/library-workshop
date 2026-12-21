@@ -229,3 +229,51 @@ aside dl{margin:4px 0}
 #desk{margin-top:0}
 .sheet{min-width:0}
 @media(min-width:681px){#next-step .actions{justify-content:flex-start}}
+
+/* Переходы между занятиями и самостоятельная работа */
+.handover,.ready,#warning{margin-bottom:24px;padding:20px 24px;border-radius:16px;background:#eef2e8;overflow-wrap:anywhere}
+.handover{display:flex;align-items:center;gap:22px}
+#next-step .handover .actions{margin:0;flex:none}
+.primary.rose{background:#eec6d0;color:#482437}
+.primary.rose:hover{background:#e6b4c3}
+.primary.rose:focus{outline:3px solid #733853;outline-offset:3px}
+#warning{background:#ffead8;color:#652e23}
+.ready h3,#study h3,.ready .primary{margin-bottom:14px}
+.ready .link{margin:6px 24px 0 0}
+a{color:var(--green);text-underline-offset:3px}
+#study{outline:none;margin:0 0 22px}
+#study p,.guide{max-width:78ch}
+.guide{margin:10px 0 25px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.steps button{border:1px solid #adbfb3;border-radius:12px;padding:8px 14px;min-width:44px;background:white;font-weight:700}
+.steps button[aria-current]{background:var(--green);color:white}
+.steps button:disabled{background:#efeee9;color:#636964;cursor:default;border-color:transparent}
+#work dd{white-space:pre-wrap;overflow-wrap:anywhere}
+#study-form input:not([type=checkbox]){width:100%;height:auto;margin-top:7px;display:block;padding:14px;font:inherit;font-weight:400;background:white;color:var(--ink);border:1px solid #9faea3;border-radius:12px;cursor:text}
+#study-form .tick{display:flex;align-items:flex-start;gap:12px;font-weight:400;margin:16px 0;cursor:pointer}
+.tick input{margin-top:3px}
+#study-form [aria-invalid=true]{outline:2px solid #a04834}
+#study-form details{border-bottom:1px solid var(--line);margin:0}
+.method{margin:22px 0;background:#f0ede7;border-radius:15px;padding:0 18px 4px;min-inline-size:0}
+.method legend{float:left;width:100%;margin:16px 0;font-size:21px}
+.method label{clear:both;display:block;background:none;padding:0;border:none;cursor:default}
+.method textarea{min-height:80px}
+#reading{width:min(760px,94%);overflow-wrap:anywhere}
+#reading .dialogtop{position:sticky;top:-26px;background:var(--paper);padding:10px 0}
+#reading h3{margin:24px 0 12px}
+#articles details{border-bottom:1px solid var(--line);margin-top:6px}
+.paper{background:white;border-radius:14px;padding:18px;border:1px solid var(--line);margin:12px 0 20px;overflow-wrap:anywhere}
+.paper p{margin:10px 0}
+.paper p:first-of-type{font-weight:bold;color:#654776}
+.references{display:flex;column-gap:20px;flex-wrap:wrap}
+.references a,#reading .references a{font-size:17px;margin:6px 0;display:block;border:0;padding:0;width:auto}
+@media(max-width:680px){
+ .handover{flex-direction:column-reverse;align-items:stretch;gap:12px}
+ .handover,.ready,#warning,.paper{padding:16px}
+ .steps{gap:5px}
+ .steps button{padding:8px}
+ .method{padding:0 12px 1px}
+ #reading .dialogtop{top:-18px}
+ #study-form .actions{flex-direction:column-reverse}
+ #study-form textarea{padding:12px}
+}
